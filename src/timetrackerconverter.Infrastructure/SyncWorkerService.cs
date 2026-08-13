@@ -88,10 +88,7 @@ public class SyncWorkerService : BackgroundService
                 }
 
                 // Cleanup - file is now safe to delete after reader is disposed
-                if (File.Exists(session.FilePath))
-                {
-                    File.Delete(session.FilePath);
-                }
+                await DeleteFileWithRetryAsync(session.FilePath);
                 _sessionStore.DeleteSession(importId);
                 _progressStore.DeleteProgress(importId);
             }
@@ -103,6 +100,31 @@ public class SyncWorkerService : BackgroundService
             {
                 _logger.LogError(ex, "Error processing sync for import {ImportId}", importId);
                 throw;
+            }
+        }
+    }
+
+    private async Task DeleteFileWithRetryAsync(string filePath, int maxRetries = 5, int delayMs = 500)
+    {
+        for (int i = 0; i < maxRetries; i++)
+        {
+            try
+            {
+                if (File.Exists(filePath))
+                {
+                    File.Delete(filePath);
+                    return;
+                }
+            }
+            catch (IOException ex)
+            {
+                if (i == maxRetries - 1)
+                {
+                    _logger.LogError(ex, "Failed to delete file {FilePath} after {MaxRetries} retries", filePath, maxRetries);
+                    throw;
+                }
+                _logger.LogWarning("Attempt {Attempt} to delete file {FilePath} failed, retrying in {DelayMs}ms", i + 1, filePath, delayMs);
+                await Task.Delay(delayMs);
             }
         }
     }

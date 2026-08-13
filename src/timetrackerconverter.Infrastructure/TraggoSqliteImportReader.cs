@@ -154,8 +154,19 @@ public class TraggoSqliteImportReader : ITraggoImportReader
     {
         if (!_disposed)
         {
-            _connection?.Dispose();
-            _disposed = true;
+            try
+            {
+                if (_connection?.State == System.Data.ConnectionState.Open)
+                {
+                    _connection.Close();
+                }
+            }
+            catch { }
+            finally
+            {
+                _connection?.Dispose();
+                _disposed = true;
+            }
         }
     }
 }
