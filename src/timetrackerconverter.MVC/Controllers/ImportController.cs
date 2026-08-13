@@ -39,9 +39,9 @@ public class ImportController : Controller
             return View();
         }
 
-        if (!file.FileName.EndsWith(".sqlite", StringComparison.OrdinalIgnoreCase))
+        if (!file.FileName.EndsWith(".db", StringComparison.OrdinalIgnoreCase))
         {
-            ModelState.AddModelError("file", "Please upload a .sqlite file");
+            ModelState.AddModelError("file", "Please upload a .db file");
             return View();
         }
 
@@ -50,7 +50,7 @@ public class ImportController : Controller
         Directory.CreateDirectory(importsPath);
 
         var importId = Guid.NewGuid();
-        var filePath = Path.Combine(importsPath, $"{importId}.sqlite");
+        var filePath = Path.Combine(importsPath, $"{importId}.db");
 
         using (var stream = new FileStream(filePath, FileMode.Create))
         {

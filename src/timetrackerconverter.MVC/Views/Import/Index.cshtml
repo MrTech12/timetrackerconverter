@@ -11,8 +11,8 @@
             <form method="post" enctype="multipart/form-data">
                 <div class="mb-3">
                     <label for="file" class="form-label">Select SQLite File</label>
-                    <input type="file" class="form-control" id="file" name="file" accept=".sqlite" required>
-                    <small class="form-text text-muted">Only .sqlite files are accepted</small>
+                    <input type="file" class="form-control" id="file" name="file" accept=".db" required>
+                    <small class="form-text text-muted">Only .db files are accepted</small>
                 </div>
 
                 @if (ViewData.ModelState["file"]?.Errors.Any() == true)
