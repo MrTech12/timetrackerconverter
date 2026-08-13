@@ -42,6 +42,7 @@ public class TimeTaggerApiClient : ITimeTaggerClient
     public async Task<TimeTaggerResponse> PutRecordsAsync(IEnumerable<TimeTaggerRecord> records)
     {
         var recordList = records.ToList();
+        var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
         var json = JsonSerializer.Serialize(recordList.Select(r => new
         {
             r.Key,
@@ -50,7 +51,7 @@ public class TimeTaggerApiClient : ITimeTaggerClient
             r.Ds,
             r.Mt,
             r.St
-        }));
+        }), options);
 
         using (var request = new HttpRequestMessage(HttpMethod.Put, "records"))
         {
