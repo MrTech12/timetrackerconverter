@@ -69,25 +69,35 @@ public class TimeTaggerApiClient : ITimeTaggerClient
 
             if (root.TryGetProperty("accepted", out var accepted))
             {
-                foreach (var prop in accepted.EnumerateObject())
+                foreach (var item in accepted.EnumerateArray())
                 {
-                    result.Accepted[prop.Name] = true;
+                    var key = item.GetString();
+                    if (key != null)
+                        result.Accepted[key] = true;
                 }
             }
 
             if (root.TryGetProperty("failed", out var failed))
             {
-                foreach (var prop in failed.EnumerateObject())
+                foreach (var item in failed.EnumerateArray())
                 {
-                    result.Failed[prop.Name] = true;
+                    var key = item.GetString();
+                    if (key != null)
+                        result.Failed[key] = true;
                 }
             }
 
             if (root.TryGetProperty("errors", out var errors))
             {
-                foreach (var prop in errors.EnumerateObject())
+                foreach (var item in errors.EnumerateArray())
                 {
-                    result.Errors[prop.Name] = prop.Value.GetString() ?? "";
+                    if (item.TryGetProperty("key", out var keyElem) && item.TryGetProperty("message", out var msgElem))
+                    {
+                        var key = keyElem.GetString();
+                        var message = msgElem.GetString();
+                        if (key != null)
+                            result.Errors[key] = message ?? "";
+                    }
                 }
             }
 
