@@ -22,6 +22,7 @@ builder.Services.AddScoped<SyncService>();
 builder.Services.AddScoped<SyncRunLogger>(_ => new SyncRunLogger(appDataPath));
 builder.Services.AddSingleton<IImportSessionStore, InMemoryImportSessionStore>();
 builder.Services.AddSingleton<ISyncProgressStore, InMemorySyncProgressStore>();
+builder.Services.AddSingleton<ISyncResultStore, InMemorySyncResultStore>();
 builder.Services.AddSingleton<SyncWorkerService>();
 
 // Register as hosted service

@@ -11,17 +11,20 @@ public class ImportController : Controller
     private readonly ISyncProgressStore _progressStore;
     private readonly ITagMappingStore _tagMappingStore;
     private readonly SyncWorkerService _syncWorker;
+    private readonly ISyncResultStore _resultStore;
 
     public ImportController(
         IImportSessionStore sessionStore,
         ISyncProgressStore progressStore,
         ITagMappingStore tagMappingStore,
-        SyncWorkerService syncWorker)
+        SyncWorkerService syncWorker,
+        ISyncResultStore resultStore)
     {
         _sessionStore = sessionStore;
         _progressStore = progressStore;
         _tagMappingStore = tagMappingStore;
         _syncWorker = syncWorker;
+        _resultStore = resultStore;
     }
 
     // Step 1: Upload
@@ -190,7 +193,24 @@ public class ImportController : Controller
     public IActionResult SyncStatus(Guid importId)
     {
         var progress = _progressStore.GetProgress(importId);
-        var model = new SyncStatusModel { ImportId = importId, Progress = progress };
+        var result = _resultStore.GetResult(importId);
+        var isComplete = result != null;
+
+        if (isComplete)
+            return RedirectToAction("SyncResult", new { importId });
+
+        var model = new SyncStatusModel { ImportId = importId, Progress = progress, IsComplete = isComplete };
+        return View(model);
+    }
+
+    // Step 7: Sync Result
+    public IActionResult SyncResult(Guid importId)
+    {
+        var result = _resultStore.GetResult(importId);
+        if (result == null)
+            return NotFound();
+
+        var model = new SyncResultModel { ImportId = importId, Result = result };
         return View(model);
     }
 }
@@ -233,4 +253,11 @@ public class SyncStatusModel
 {
     public Guid ImportId { get; set; }
     public timetrackerconverter.Core.Services.SyncProgress? Progress { get; set; }
+    public bool IsComplete { get; set; }
+}
+
+public class SyncResultModel
+{
+    public Guid ImportId { get; set; }
+    public timetrackerconverter.Core.Services.SyncResult Result { get; set; } = new();
 }

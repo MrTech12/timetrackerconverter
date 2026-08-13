@@ -1,0 +1,75 @@
+@model SyncResultModel
+
+@{
+    ViewData["Title"] = "Import Complete";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h1>Import Complete</h1>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">Total Records</h5>
+                                    <p class="display-4 text-primary">@Model.Result.TotalSpans</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">Skipped (Still Running)</h5>
+                                    <p class="display-4 text-warning">@Model.Result.SkippedStillRunning</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">Accepted</h5>
+                                    <p class="display-4 text-success">@Model.Result.AcceptedRecords.Count</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">Failed</h5>
+                                    <p class="display-4 text-danger">@Model.Result.FailedRecords.Count</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (Model.Result.ErrorMessages.Any())
+                    {
+                        <div class="alert alert-warning" role="alert">
+                            <h5>Errors</h5>
+                            <ul>
+                                @foreach (var error in Model.Result.ErrorMessages)
+                                {
+                                    <li>
+                                        <strong>@error.Key:</strong> @error.Value
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <div class="mt-4">
+                        <a href="@Url.Action("Index")" class="btn btn-primary">Import Another File</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

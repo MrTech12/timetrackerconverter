@@ -14,18 +14,21 @@ public class SyncWorkerService : BackgroundService
     private readonly ILogger<SyncWorkerService> _logger;
     private readonly IImportSessionStore _sessionStore;
     private readonly ISyncProgressStore _progressStore;
+    private readonly ISyncResultStore _resultStore;
 
     public SyncWorkerService(
         IServiceScopeFactory scopeFactory,
         ILogger<SyncWorkerService> logger,
         IImportSessionStore sessionStore,
-        ISyncProgressStore progressStore)
+        ISyncProgressStore progressStore,
+        ISyncResultStore resultStore)
     {
         _syncQueue = Channel.CreateUnbounded<Guid>();
         _scopeFactory = scopeFactory;
         _logger = logger;
         _sessionStore = sessionStore;
         _progressStore = progressStore;
+        _resultStore = resultStore;
     }
 
     public async Task EnqueueSyncAsync(Guid importId)
@@ -67,20 +70,24 @@ public class SyncWorkerService : BackgroundService
 
             try
             {
-                var reader = new TraggoSqliteImportReader(session.FilePath);
-                var client = scope.ServiceProvider.GetRequiredService<ITimeTaggerClient>();
-                var tagMappingStore = scope.ServiceProvider.GetRequiredService<ITagMappingStore>();
-                var syncService = scope.ServiceProvider.GetRequiredService<SyncService>();
-                var syncLogger = scope.ServiceProvider.GetRequiredService<SyncRunLogger>();
+                using (var reader = new TraggoSqliteImportReader(session.FilePath))
+                {
+                    var client = scope.ServiceProvider.GetRequiredService<ITimeTaggerClient>();
+                    var tagMappingStore = scope.ServiceProvider.GetRequiredService<ITagMappingStore>();
+                    var syncService = scope.ServiceProvider.GetRequiredService<SyncService>();
+                    var syncLogger = scope.ServiceProvider.GetRequiredService<SyncRunLogger>();
 
-                var progress = new Progress<SyncProgress>(p => _progressStore.UpdateProgress(importId, p));
-                var result = await syncService.SyncAsync(reader, session.UserId, progress, cancellationToken);
+                    var progress = new Progress<SyncProgress>(p => _progressStore.UpdateProgress(importId, p));
+                    var result = await syncService.SyncAsync(reader, session.UserId, progress, cancellationToken);
 
-                await syncLogger.LogSyncRunAsync(importId, result);
-                _logger.LogInformation("Sync completed for import {ImportId}: {Accepted} accepted, {Failed} failed",
-                    importId, result.AcceptedRecords.Count, result.FailedRecords.Count);
+                    await syncLogger.LogSyncRunAsync(importId, result);
+                    _logger.LogInformation("Sync completed for import {ImportId}: {Accepted} accepted, {Failed} failed",
+                        importId, result.AcceptedRecords.Count, result.FailedRecords.Count);
 
-                // Cleanup
+                    _resultStore.StoreResult(importId, result);
+                }
+
+                // Cleanup - file is now safe to delete after reader is disposed
                 if (File.Exists(session.FilePath))
                 {
                     File.Delete(session.FilePath);

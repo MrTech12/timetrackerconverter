@@ -11,7 +11,16 @@
 
             @if (Model.Progress == null)
             {
-                <div class="alert alert-info">Waiting for sync to start...</div>
+                <div class="alert alert-info">
+                    <p>Sync is processing...</p>
+                    <p class="mb-0"><small>Redirecting to results in a moment...</small></p>
+                </div>
+
+                <script>
+                    setTimeout(function () {
+                        location.reload();
+                    }, 2000);
+                </script>
             }
             else
             {
@@ -35,7 +44,6 @@
                 </div>
 
                 <script>
-                    // Auto-refresh every 2 seconds
                     setTimeout(function () {
                         location.reload();
                     }, 2000);

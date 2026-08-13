@@ -128,3 +128,4 @@ E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.MVC
 E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.MVC\obj\Debug\net10.0\timetrac.978771BE.Up2Date
 E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.MVC\obj\Debug\net10.0\timetrackerconverter.MVC.genruntimeconfig.cache
 E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.MVC\obj\Debug\net10.0\ref\timetrackerconverter.MVC.dll
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.MVC\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
