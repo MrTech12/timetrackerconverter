@@ -26,8 +26,8 @@ public class SyncServiceTests
         mockClient.Setup(c => c.PutRecordsAsync(It.IsAny<IEnumerable<TimeTaggerRecord>>()))
             .ReturnsAsync(new TimeTaggerResponse());
 
-        var service = new SyncService(mockReader.Object, mockClient.Object, mockStore.Object);
-        var result = await service.SyncAsync("user1");
+        var service = new SyncService(mockClient.Object, mockStore.Object);
+        var result = await service.SyncAsync(mockReader.Object, "user1");
 
         Assert.Equal(2, result.TotalSpans);
     }
@@ -50,8 +50,8 @@ public class SyncServiceTests
         mockClient.Setup(c => c.PutRecordsAsync(It.IsAny<IEnumerable<TimeTaggerRecord>>()))
             .ReturnsAsync(new TimeTaggerResponse());
 
-        var service = new SyncService(mockReader.Object, mockClient.Object, mockStore.Object);
-        var result = await service.SyncAsync("user1");
+        var service = new SyncService(mockClient.Object, mockStore.Object);
+        var result = await service.SyncAsync(mockReader.Object, "user1");
 
         Assert.Equal(1, result.SkippedStillRunning);
     }
@@ -75,8 +75,8 @@ public class SyncServiceTests
         var progressReports = new List<SyncProgress>();
         var progress = new Progress<SyncProgress>(p => progressReports.Add(p));
 
-        var service = new SyncService(mockReader.Object, mockClient.Object, mockStore.Object);
-        await service.SyncAsync("user1", progress);
+        var service = new SyncService(mockClient.Object, mockStore.Object);
+        await service.SyncAsync(mockReader.Object, "user1", progress);
 
         // With 50 records and batch size 25, should have 2 progress reports
         Assert.Equal(2, progressReports.Count);
@@ -109,8 +109,8 @@ public class SyncServiceTests
         mockClient.Setup(c => c.PutRecordsAsync(It.IsAny<IEnumerable<TimeTaggerRecord>>()))
             .ReturnsAsync(response);
 
-        var service = new SyncService(mockReader.Object, mockClient.Object, mockStore.Object);
-        var result = await service.SyncAsync("user1");
+        var service = new SyncService(mockClient.Object, mockStore.Object);
+        var result = await service.SyncAsync(mockReader.Object, "user1");
 
         Assert.Single(result.AcceptedRecords);
         Assert.Single(result.FailedRecords);

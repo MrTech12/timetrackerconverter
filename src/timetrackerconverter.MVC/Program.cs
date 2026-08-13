@@ -22,9 +22,9 @@ builder.Services.AddScoped<SyncService>();
 builder.Services.AddScoped<SyncRunLogger>(_ => new SyncRunLogger(appDataPath));
 builder.Services.AddSingleton<IImportSessionStore, InMemoryImportSessionStore>();
 builder.Services.AddSingleton<ISyncProgressStore, InMemorySyncProgressStore>();
-
-// Register background sync worker
 builder.Services.AddSingleton<SyncWorkerService>();
+
+// Register as hosted service
 builder.Services.AddHostedService(sp => sp.GetRequiredService<SyncWorkerService>());
 
 var app = builder.Build();

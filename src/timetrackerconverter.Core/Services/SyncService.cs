@@ -5,22 +5,20 @@ using Interfaces;
 
 public class SyncService
 {
-    private readonly ITraggoImportReader _importReader;
     private readonly ITimeTaggerClient _timerTagggerClient;
     private readonly ITagMappingStore _tagMappingStore;
     private const int BatchSize = 25;
 
     public SyncService(
-        ITraggoImportReader importReader,
         ITimeTaggerClient timerTagggerClient,
         ITagMappingStore tagMappingStore)
     {
-        _importReader = importReader;
         _timerTagggerClient = timerTagggerClient;
         _tagMappingStore = tagMappingStore;
     }
 
     public async Task<SyncResult> SyncAsync(
+        ITraggoImportReader importReader,
         string userId,
         IProgress<SyncProgress>? progress = null,
         CancellationToken cancellationToken = default)
@@ -28,7 +26,7 @@ public class SyncService
         var result = new SyncResult();
 
         // Get all time spans for the user
-        var timeSpans = await _importReader.GetTimeSpansAsync(userId);
+        var timeSpans = await importReader.GetTimeSpansAsync(userId);
         result.TotalSpans = timeSpans.Count;
 
         // Get tag mappings

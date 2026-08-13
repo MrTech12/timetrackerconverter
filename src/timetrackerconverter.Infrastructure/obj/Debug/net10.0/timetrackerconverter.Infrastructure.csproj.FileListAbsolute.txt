@@ -1,0 +1,16 @@
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\bin\Debug\net10.0\timetrackerconverter.Infrastructure.deps.json
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\bin\Debug\net10.0\timetrackerconverter.Infrastructure.dll
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\bin\Debug\net10.0\timetrackerconverter.Infrastructure.pdb
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\bin\Debug\net10.0\timetrackerconverter.Core.dll
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\bin\Debug\net10.0\timetrackerconverter.Core.pdb
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\obj\Debug\net10.0\timetrackerconverter.Infrastructure.csproj.AssemblyReference.cache
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\obj\Debug\net10.0\timetrackerconverter.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\obj\Debug\net10.0\timetrackerconverter.Infrastructure.AssemblyInfoInputs.cache
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\obj\Debug\net10.0\timetrackerconverter.Infrastructure.AssemblyInfo.cs
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\obj\Debug\net10.0\timetrackerconverter.Infrastructure.csproj.CoreCompileInputs.cache
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\obj\Debug\net10.0\timetrackerconverter.Infrastructure.sourcelink.json
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\obj\Debug\net10.0\timetrac.95A774F8.Up2Date
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\obj\Debug\net10.0\timetrackerconverter.Infrastructure.dll
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\obj\Debug\net10.0\refint\timetrackerconverter.Infrastructure.dll
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\obj\Debug\net10.0\timetrackerconverter.Infrastructure.pdb
+E:\SDrive\Softwareontwikkeling\timetrackerconverter\src\timetrackerconverter.Infrastructure\obj\Debug\net10.0\ref\timetrackerconverter.Infrastructure.dll

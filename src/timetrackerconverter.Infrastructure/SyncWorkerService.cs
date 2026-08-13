@@ -14,21 +14,18 @@ public class SyncWorkerService : BackgroundService
     private readonly ILogger<SyncWorkerService> _logger;
     private readonly IImportSessionStore _sessionStore;
     private readonly ISyncProgressStore _progressStore;
-    private readonly SyncRunLogger _syncLogger;
 
     public SyncWorkerService(
         IServiceScopeFactory scopeFactory,
         ILogger<SyncWorkerService> logger,
         IImportSessionStore sessionStore,
-        ISyncProgressStore progressStore,
-        SyncRunLogger syncLogger)
+        ISyncProgressStore progressStore)
     {
         _syncQueue = Channel.CreateUnbounded<Guid>();
         _scopeFactory = scopeFactory;
         _logger = logger;
         _sessionStore = sessionStore;
         _progressStore = progressStore;
-        _syncLogger = syncLogger;
     }
 
     public async Task EnqueueSyncAsync(Guid importId)
@@ -74,11 +71,12 @@ public class SyncWorkerService : BackgroundService
                 var client = scope.ServiceProvider.GetRequiredService<ITimeTaggerClient>();
                 var tagMappingStore = scope.ServiceProvider.GetRequiredService<ITagMappingStore>();
                 var syncService = scope.ServiceProvider.GetRequiredService<SyncService>();
+                var syncLogger = scope.ServiceProvider.GetRequiredService<SyncRunLogger>();
 
                 var progress = new Progress<SyncProgress>(p => _progressStore.UpdateProgress(importId, p));
-                var result = await syncService.SyncAsync(session.UserId, progress, cancellationToken);
+                var result = await syncService.SyncAsync(reader, session.UserId, progress, cancellationToken);
 
-                await _syncLogger.LogSyncRunAsync(importId, result);
+                await syncLogger.LogSyncRunAsync(importId, result);
                 _logger.LogInformation("Sync completed for import {ImportId}: {Accepted} accepted, {Failed} failed",
                     importId, result.AcceptedRecords.Count, result.FailedRecords.Count);
 
