@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="AGENTS.md" />
+    <File Path="README.md" />
+  </Folder>
   <Project Path="src\timetrackerconverter.Core\timetrackerconverter.Core.csproj" />
   <Project Path="src\timetrackerconverter.Infrastructure\timetrackerconverter.Infrastructure.csproj" />
   <Project Path="src\timetrackerconverter.MVC\timetrackerconverter.MVC.csproj" />
