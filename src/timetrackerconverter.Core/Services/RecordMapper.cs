@@ -64,12 +64,12 @@ public static class RecordMapper
 
     private static string BuildDescription(List<string> mappedTags, string note)
     {
-        var description = string.Join(" ", mappedTags);
-        if (!string.IsNullOrEmpty(note))
+        var description = note ?? "";
+        if (mappedTags.Count > 0)
         {
             if (!string.IsNullOrEmpty(description))
                 description += " ";
-            description += note;
+            description += string.Join(" ", mappedTags);
         }
         return description;
     }
