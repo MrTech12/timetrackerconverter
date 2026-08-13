@@ -156,15 +156,21 @@ public class TraggoSqliteImportReader : ITraggoImportReader
         {
             try
             {
-                if (_connection?.State == System.Data.ConnectionState.Open)
+                if (_connection != null)
                 {
-                    _connection.Close();
+                    if (_connection.State == System.Data.ConnectionState.Open)
+                    {
+                        _connection.Close();
+                    }
+                    _connection.Dispose();
                 }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error closing connection: {ex}");
+            }
             finally
             {
-                _connection?.Dispose();
                 _disposed = true;
             }
         }

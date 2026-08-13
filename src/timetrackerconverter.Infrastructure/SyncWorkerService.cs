@@ -87,7 +87,12 @@ public class SyncWorkerService : BackgroundService
                     _resultStore.StoreResult(importId, result);
                 }
 
-                // Cleanup - file is now safe to delete after reader is disposed
+                // Cleanup - force garbage collection to release file handles
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                GC.Collect();
+                await Task.Delay(100);
+
                 await DeleteFileWithRetryAsync(session.FilePath);
                 _sessionStore.DeleteSession(importId);
                 _progressStore.DeleteProgress(importId);
@@ -104,7 +109,7 @@ public class SyncWorkerService : BackgroundService
         }
     }
 
-    private async Task DeleteFileWithRetryAsync(string filePath, int maxRetries = 5, int delayMs = 500)
+    private async Task DeleteFileWithRetryAsync(string filePath, int maxRetries = 10, int delayMs = 1000)
     {
         for (int i = 0; i < maxRetries; i++)
         {
@@ -113,6 +118,7 @@ public class SyncWorkerService : BackgroundService
                 if (File.Exists(filePath))
                 {
                     File.Delete(filePath);
+                    _logger.LogInformation("Successfully deleted import file {FilePath}", filePath);
                     return;
                 }
             }
@@ -120,11 +126,17 @@ public class SyncWorkerService : BackgroundService
             {
                 if (i == maxRetries - 1)
                 {
-                    _logger.LogError(ex, "Failed to delete file {FilePath} after {MaxRetries} retries", filePath, maxRetries);
-                    throw;
+                    _logger.LogWarning(ex, "Could not delete file {FilePath} after {MaxRetries} retries - file may be in use. This is non-critical.", filePath, maxRetries);
+                    return;
                 }
-                _logger.LogWarning("Attempt {Attempt} to delete file {FilePath} failed, retrying in {DelayMs}ms", i + 1, filePath, delayMs);
+                _logger.LogDebug("Attempt {Attempt} to delete file {FilePath} failed: {Message}. Retrying in {DelayMs}ms",
+                    i + 1, filePath, ex.Message, delayMs);
                 await Task.Delay(delayMs);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Unexpected error deleting file {FilePath}", filePath);
+                return;
             }
         }
     }
