@@ -40,6 +40,7 @@ public class TraggoSqliteImportReader : ITraggoImportReader
 
     public async Task<IReadOnlyList<TraggoTag>> GetDistinctTagsAsync(string userId)
     {
+        await _connection.OpenAsync();
         var tags = new List<TraggoTag>();
         using (var command = _connection.CreateCommand())
         {
@@ -66,6 +67,7 @@ public class TraggoSqliteImportReader : ITraggoImportReader
 
     public async Task<IReadOnlyList<TraggoTimeSpan>> GetTimeSpansAsync(string userId)
     {
+        await _connection.OpenAsync();
         var timeSpans = new List<TraggoTimeSpan>();
 
         using (var command = _connection.CreateCommand())
@@ -101,6 +103,8 @@ public class TraggoSqliteImportReader : ITraggoImportReader
 
     private async Task<IReadOnlyList<TraggoTag>> GetTagsForTimeSpanAsync(string timeSpanId)
     {
+        if (_connection.State != System.Data.ConnectionState.Open)
+            await _connection.OpenAsync();
         var tags = new List<TraggoTag>();
         using (var command = _connection.CreateCommand())
         {
