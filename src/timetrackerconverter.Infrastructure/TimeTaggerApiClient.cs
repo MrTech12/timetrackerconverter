@@ -2,6 +2,7 @@ namespace timetrackerconverter.Infrastructure;
 
 using System.Text.Json;
 using System.Text;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using timetrackerconverter.Core.Domain;
 using timetrackerconverter.Core.Interfaces;
@@ -11,11 +12,19 @@ public class TimeTaggerApiClient : ITimeTaggerClient
     private readonly HttpClient _httpClient;
     private readonly string _apiToken;
 
-    public TimeTaggerApiClient(IOptions<TimeTaggerOptions> options)
+    public TimeTaggerApiClient(IOptions<TimeTaggerOptions> options, IHostEnvironment env)
     {
         _apiToken = options.Value.ApiToken;
         var baseUrl = options.Value.BaseUrl.TrimEnd('/');
-        _httpClient = new HttpClient { BaseAddress = new Uri($"{baseUrl}/api/v2/") };
+
+        // For development with self-signed certs, bypass certificate validation
+        HttpClientHandler handler = new();
+        if (env.IsDevelopment())
+        {
+            handler.ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true;
+        }
+
+        _httpClient = new HttpClient(handler) { BaseAddress = new Uri($"{baseUrl}/api/v2/") };
     }
 
     public async Task<string> GetVersionAsync()
