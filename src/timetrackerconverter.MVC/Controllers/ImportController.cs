@@ -9,25 +9,19 @@ public class ImportController : Controller
 {
     private readonly IImportSessionStore _sessionStore;
     private readonly ISyncProgressStore _progressStore;
-    private readonly ITimeTaggerClient _timerTaggerClient;
     private readonly ITagMappingStore _tagMappingStore;
-    private readonly SyncService _syncService;
-    private readonly SyncRunLogger _syncLogger;
+    private readonly SyncWorkerService _syncWorker;
 
     public ImportController(
         IImportSessionStore sessionStore,
         ISyncProgressStore progressStore,
-        ITimeTaggerClient timerTaggerClient,
         ITagMappingStore tagMappingStore,
-        SyncService syncService,
-        SyncRunLogger syncLogger)
+        SyncWorkerService syncWorker)
     {
         _sessionStore = sessionStore;
         _progressStore = progressStore;
-        _timerTaggerClient = timerTaggerClient;
         _tagMappingStore = tagMappingStore;
-        _syncService = syncService;
-        _syncLogger = syncLogger;
+        _syncWorker = syncWorker;
     }
 
     // Step 1: Upload
@@ -187,7 +181,7 @@ public class ImportController : Controller
         if (session == null)
             return NotFound();
 
-        // TODO: Enqueue to background service with Channel pattern
+        await _syncWorker.EnqueueSyncAsync(importId);
 
         return RedirectToAction("SyncStatus", new { importId });
     }

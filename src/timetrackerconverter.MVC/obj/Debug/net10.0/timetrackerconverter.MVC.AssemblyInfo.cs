@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("timetrackerconverter.MVC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0b19092707180a972fad792923a43be09d0c158f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a6fb75787a28ed620fd8c7ba552bd8a2bac18831")]
 [assembly: System.Reflection.AssemblyProductAttribute("timetrackerconverter.MVC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("timetrackerconverter.MVC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

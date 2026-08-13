@@ -1,0 +1,45 @@
+@model MapTagsModel
+
+@{
+    ViewData["Title"] = "Map Tags";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1>@ViewData["Title"]</h1>
+            <p>Map Traggo tags to TimeTagger hashtags. Each row shows a Traggo tag from your data.</p>
+
+            <form method="post">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Traggo Key</th>
+                            <th>Traggo Value</th>
+                            <th>TimeTagger Hashtag</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.TagMappings.Count; i++)
+                        {
+                            var mapping = Model.TagMappings[i];
+                            <tr>
+                                <td>
+                                    <input type="hidden" name="keys" value="@mapping.Key" />
+                                    <input type="hidden" name="values" value="@mapping.Value" />
+                                    @mapping.Key
+                                </td>
+                                <td>@(string.IsNullOrEmpty(mapping.Value) ? "(empty)" : mapping.Value)</td>
+                                <td>
+                                    <input type="text" class="form-control" name="hashtags" value="@mapping.Hashtag" required />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <button type="submit" class="btn btn-primary">Next</button>
+            </form>
+        </div>
+    </div>
+</div>

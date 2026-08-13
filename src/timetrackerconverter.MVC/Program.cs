@@ -23,6 +23,10 @@ builder.Services.AddScoped<SyncRunLogger>(_ => new SyncRunLogger(appDataPath));
 builder.Services.AddSingleton<IImportSessionStore, InMemoryImportSessionStore>();
 builder.Services.AddSingleton<ISyncProgressStore, InMemorySyncProgressStore>();
 
+// Register background sync worker
+builder.Services.AddSingleton<SyncWorkerService>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<SyncWorkerService>());
+
 var app = builder.Build();
 
 // Verify TimeTagger configuration at startup

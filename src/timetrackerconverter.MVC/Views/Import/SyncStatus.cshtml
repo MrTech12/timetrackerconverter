@@ -1,0 +1,46 @@
+@model SyncStatusModel
+
+@{
+    ViewData["Title"] = "Sync Status";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1>@ViewData["Title"]</h1>
+
+            @if (Model.Progress == null)
+            {
+                <div class="alert alert-info">Waiting for sync to start...</div>
+            }
+            else
+            {
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Progress: Batch @Model.Progress.BatchIndex of @Model.Progress.BatchCount</h5>
+                        <div class="progress mb-3">
+                            <div class="progress-bar" role="progressbar"
+                                 style="width: @((Model.Progress.BatchIndex * 100) / Model.Progress.BatchCount)%">
+                                @((Model.Progress.BatchIndex * 100) / Model.Progress.BatchCount)%
+                            </div>
+                        </div>
+                        <p>
+                            <strong>Accepted:</strong> @Model.Progress.AcceptedSoFar /
+                            @(Model.Progress.TotalSpans - Model.Progress.BatchCount)
+                        </p>
+                        <p>
+                            <strong>Failed:</strong> @Model.Progress.FailedSoFar
+                        </p>
+                    </div>
+                </div>
+
+                <script>
+                    // Auto-refresh every 2 seconds
+                    setTimeout(function () {
+                        location.reload();
+                    }, 2000);
+                </script>
+            }
+        </div>
+    </div>
+</div>

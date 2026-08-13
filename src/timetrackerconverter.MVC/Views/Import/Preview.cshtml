@@ -1,0 +1,58 @@
+@model PreviewModel
+
+@{
+    ViewData["Title"] = "Preview Import";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1>@ViewData["Title"]</h1>
+
+            <div class="alert alert-info">
+                <p><strong>Total spans found:</strong> @Model.TotalSpans</p>
+                @if (Model.SkippedStillRunning > 0)
+                {
+                    <p><strong>Skipped (still running):</strong> @Model.SkippedStillRunning</p>
+                }
+                <p><strong>Ready to sync:</strong> @(Model.TotalSpans - Model.SkippedStillRunning)</p>
+            </div>
+
+            @if (Model.Records.Any())
+            {
+                <h3>Records to be synced:</h3>
+                <div style="max-height: 300px; overflow-y: auto;">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var record in Model.Records.Take(10))
+                            {
+                                <tr>
+                                    <td>@record.Key</td>
+                                    <td>@record.Ds</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                @if (Model.Records.Count > 10)
+                {
+                    <p class="text-muted">... and @(Model.Records.Count - 10) more</p>
+                }
+            }
+
+            <div class="mt-4">
+                <form method="post" asp-action="Sync">
+                    <input type="hidden" name="importId" value="@Model.ImportId" />
+                    <button type="submit" class="btn btn-success">Start Sync</button>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
