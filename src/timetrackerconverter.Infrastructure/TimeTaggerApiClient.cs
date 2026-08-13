@@ -1,0 +1,87 @@
+namespace timetrackerconverter.Infrastructure;
+
+using System.Text.Json;
+using System.Text;
+using Microsoft.Extensions.Options;
+using timetrackerconverter.Core.Domain;
+using timetrackerconverter.Core.Interfaces;
+
+public class TimeTaggerApiClient : ITimeTaggerClient
+{
+    private readonly HttpClient _httpClient;
+    private readonly string _apiToken;
+
+    public TimeTaggerApiClient(IOptions<TimeTaggerOptions> options)
+    {
+        _apiToken = options.Value.ApiToken;
+        var baseUrl = options.Value.BaseUrl.TrimEnd('/');
+        _httpClient = new HttpClient { BaseAddress = new Uri($"{baseUrl}/api/v2/") };
+    }
+
+    public async Task<string> GetVersionAsync()
+    {
+        using (var request = new HttpRequestMessage(HttpMethod.Get, "version"))
+        {
+            request.Headers.Add("authtoken", _apiToken);
+            var response = await _httpClient.SendAsync(request);
+            response.EnsureSuccessStatusCode();
+            var content = await response.Content.ReadAsStringAsync();
+            return content;
+        }
+    }
+
+    public async Task<TimeTaggerResponse> PutRecordsAsync(IEnumerable<TimeTaggerRecord> records)
+    {
+        var recordList = records.ToList();
+        var json = JsonSerializer.Serialize(recordList.Select(r => new
+        {
+            r.Key,
+            r.T1,
+            r.T2,
+            r.Ds,
+            r.Mt,
+            r.St
+        }));
+
+        using (var request = new HttpRequestMessage(HttpMethod.Put, "records"))
+        {
+            request.Headers.Add("authtoken", _apiToken);
+            request.Content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = await _httpClient.SendAsync(request);
+            response.EnsureSuccessStatusCode();
+
+            var responseContent = await response.Content.ReadAsStringAsync();
+            var jsonDoc = JsonDocument.Parse(responseContent);
+            var root = jsonDoc.RootElement;
+
+            var result = new TimeTaggerResponse();
+
+            if (root.TryGetProperty("accepted", out var accepted))
+            {
+                foreach (var prop in accepted.EnumerateObject())
+                {
+                    result.Accepted[prop.Name] = true;
+                }
+            }
+
+            if (root.TryGetProperty("failed", out var failed))
+            {
+                foreach (var prop in failed.EnumerateObject())
+                {
+                    result.Failed[prop.Name] = true;
+                }
+            }
+
+            if (root.TryGetProperty("errors", out var errors))
+            {
+                foreach (var prop in errors.EnumerateObject())
+                {
+                    result.Errors[prop.Name] = prop.Value.GetString() ?? "";
+                }
+            }
+
+            return result;
+        }
+    }
+}

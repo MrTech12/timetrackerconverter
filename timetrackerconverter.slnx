@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src\timetrackerconverter.Core\timetrackerconverter.Core.csproj" />
+  <Project Path="src\timetrackerconverter.Infrastructure\timetrackerconverter.Infrastructure.csproj" />
+  <Project Path="src\timetrackerconverter.MVC\timetrackerconverter.MVC.csproj" />
+  <Project Path="src\timetrackerconverter.Test\timetrackerconverter.Test.csproj" />
+</Solution>

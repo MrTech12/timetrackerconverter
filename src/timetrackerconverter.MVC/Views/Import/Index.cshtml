@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Import Traggo Data";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h1>@ViewData["Title"]</h1>
+            <p>Upload your Traggo SQLite export file to begin the import process.</p>
+
+            <form method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="file" class="form-label">Select SQLite File</label>
+                    <input type="file" class="form-control" id="file" name="file" accept=".sqlite" required>
+                    <small class="form-text text-muted">Only .sqlite files are accepted</small>
+                </div>
+
+                @if (ViewData.ModelState["file"]?.Errors.Any() == true)
+                {
+                    <div class="alert alert-danger">
+                        @ViewData.ModelState["file"].Errors[0].ErrorMessage
+                    </div>
+                }
+
+                <button type="submit" class="btn btn-primary">Upload</button>
+            </form>
+        </div>
+    </div>
+</div>
