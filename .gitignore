@@ -1,0 +1,44 @@
+# Build results
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.so
+*.dylib
+
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.userprefs
+*.suo
+*.sln.iml
+
+# Build folders
+/bin
+/obj
+**/bin
+**/obj
+
+# Rider
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# App data (local SQLite databases, logs, uploads)
+App_Data/
+
+# Development secrets
+appsettings.Development.json
+appsettings.*.json
+!appsettings.json
+
+# Node (if used)
+node_modules/
+package-lock.json
+yarn.lock
